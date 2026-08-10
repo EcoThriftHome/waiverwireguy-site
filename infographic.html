@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAAB Ledger — Weekly Infographic Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{
+    --field:#0E1A12; --surface:#152419; --surface-2:#1C2F21;
+    --chalk:#EDE9DC; --chalk-dim:#A7B0A2; --amber:#FFB627;
+    --turf:#57C46F; --flag:#E4572E; --line:#2A3D2F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a120d;color:var(--chalk);font-family:'Barlow',sans-serif;padding:28px;display:flex;flex-direction:column;align-items:center;gap:20px}
+  .toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .toolbar button{background:var(--amber);color:#231A05;border:none;font-family:'Barlow';font-weight:600;
+    font-size:15px;padding:12px 24px;border-radius:9px;cursor:pointer}
+  .toolbar button:hover{background:#ffc64f}
+  .toolbar span{color:var(--chalk-dim);font-size:14px;max-width:52ch}
+
+  /* ---------- THE CANVAS (1080 x 1350) ---------- */
+  #graphic{
+    width:1080px;height:1350px;background:var(--field);position:relative;overflow:hidden;
+    background-image:repeating-linear-gradient(90deg, transparent 0 106px, rgba(237,233,220,0.04) 106px 108px);
+    display:flex;flex-direction:column;padding:56px 60px 48px;
+  }
+  .g-top{display:flex;justify-content:space-between;align-items:flex-start}
+  .g-brand{font-family:'Barlow Condensed';font-weight:700;font-size:40px;text-transform:uppercase;letter-spacing:.04em;line-height:1}
+  .g-brand .tick{color:var(--amber)}
+  .g-sub{font-family:'IBM Plex Mono';font-size:17px;color:var(--chalk-dim);margin-top:8px;letter-spacing:.08em}
+  .g-week{
+    font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;text-align:center;
+    border:3px solid var(--amber);border-radius:12px;padding:10px 26px;color:var(--amber);line-height:1.05}
+  .g-week .wk{font-size:56px;display:block}
+  .g-week .lbl{font-size:18px;letter-spacing:.14em}
+
+  .g-title{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;font-size:64px;
+    letter-spacing:.01em;margin:40px 0 6px;line-height:1}
+  .g-title em{font-style:normal;color:var(--amber)}
+  .g-tagline{font-size:22px;color:var(--chalk-dim);margin-bottom:34px}
+
+  .g-rows{display:flex;flex-direction:column;gap:14px;flex:1}
+  .g-row{
+    display:grid;grid-template-columns:64px 1fr 250px;align-items:center;gap:20px;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 26px}
+  .g-rk{font-family:'IBM Plex Mono';font-weight:600;font-size:34px;color:var(--chalk-dim)}
+  .g-name{font-weight:600;font-size:30px;line-height:1.15}
+  .g-meta{font-size:19px;color:var(--chalk-dim);margin-top:3px}
+  .g-tagline-tag{display:inline-block;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    padding:3px 12px;border-radius:999px;border:1.5px solid var(--line);margin-left:12px;vertical-align:middle}
+  .t-lw{color:var(--amber);border-color:var(--amber)} .t-starter{color:var(--turf);border-color:var(--turf)}
+  .t-handcuff{color:#9ecbff;border-color:#3d5a78} .t-streamer{color:var(--chalk-dim)}
+  .t-lottery{color:#e8a0ff;border-color:#7a4a8a}
+  .g-bid{text-align:right}
+  .g-bid .b{font-family:'IBM Plex Mono';font-weight:600;font-size:42px;color:var(--amber);white-space:nowrap}
+  .g-bid .l{font-family:'IBM Plex Mono';font-size:15px;color:var(--chalk-dim);letter-spacing:.08em;text-transform:uppercase}
+
+  .g-feature{
+    background:var(--amber);color:#231A05;border-radius:14px;padding:22px 28px;margin-top:14px;
+    display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}
+  .g-feature .fl{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;font-size:20px;letter-spacing:.1em}
+  .g-feature .fn{font-weight:600;font-size:30px;margin-top:2px}
+  .g-feature .fw{font-size:19px;margin-top:4px;max-width:44ch}
+  .g-feature .fb{font-family:'IBM Plex Mono';font-weight:600;font-size:52px;white-space:nowrap}
+
+  .g-foot{display:flex;justify-content:space-between;align-items:center;margin-top:34px;
+    border-top:2px solid var(--line);padding-top:24px}
+  .g-foot .url{font-family:'IBM Plex Mono';font-weight:600;font-size:24px;color:var(--amber)}
+  .g-foot .note{font-size:18px;color:var(--chalk-dim)}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button id="dl">Download PNG (2160×2700)</button>
+  <span>Edit the <b>WEEK_DATA</b> block at the top of this file's script each Tuesday, refresh, download, post to Reddit.</span>
+</div>
+
+<div id="graphic">
+  <div class="g-top">
+    <div>
+      <div class="g-brand">The FAAB<span class="tick"> Ledger</span></div>
+      <div class="g-sub">WAIVER BIDS · PRICED RIGHT</div>
+    </div>
+    <div class="g-week"><span class="wk" id="g-wk">1</span><span class="lbl">Week</span></div>
+  </div>
+
+  <div class="g-title">This week's <em>waiver board</em></div>
+  <div class="g-tagline" id="g-basis">Bid ranges = % of a $100 budget · 12-team baseline · full board + bid calculator at the link</div>
+
+  <div class="g-rows" id="g-rows"></div>
+
+  <div class="g-feature" id="g-feature">
+    <div>
+      <div class="fl">🔥 Bid of the Week</div>
+      <div class="fn" id="f-name">—</div>
+      <div class="fw" id="f-why">—</div>
+    </div>
+    <div class="fb" id="f-bid">—</div>
+  </div>
+
+  <div class="g-foot">
+    <div class="url" id="g-url">thefaabledger.com</div>
+    <div class="note">New board every Tuesday · Market report Wednesday</div>
+  </div>
+</div>
+
+<script>
+/* ==========================================================================
+   WEEK_DATA — EDIT EVERY TUESDAY. Keep top5 to exactly 5 players.
+   tier: lw | starter | handcuff | lottery | streamer
+   ========================================================================== */
+const WEEK_DATA = {
+  week: 1,
+  siteUrl: "thefaabledger.com",   // change to your real domain
+  top5: [
+    {name:"Sample Runningback", meta:"RB · DAL · 42% rostered", tier:"lw",      bid:"48–60%"},
+    {name:"Sample Wideout",     meta:"WR · MIA · 55% rostered", tier:"starter", bid:"22–30%"},
+    {name:"Sample Handcuff",    meta:"RB · SF · 31% rostered",  tier:"handcuff",bid:"12–18%"},
+    {name:"Sample Rookie",      meta:"WR · GB · 18% rostered",  tier:"lottery", bid:"6–12%"},
+    {name:"Sample Tightend",    meta:"TE · LV · 12% rostered",  tier:"streamer",bid:"2–4%"}
+  ],
+  feature: {
+    name:"Sample Runningback",
+    why:"Clear three-down role fell into his lap. This is the pickup that decides leagues — empty the clip.",
+    bid:"55%"
+  }
+};
+/* ================= END WEEKLY EDIT BLOCK ================= */
+
+const TIER_LABEL = {lw:"League-winner", starter:"Starter", handcuff:"Handcuff", lottery:"Lottery", streamer:"Streamer"};
+
+document.getElementById('g-wk').textContent = WEEK_DATA.week;
+document.getElementById('g-url').textContent = WEEK_DATA.siteUrl;
+document.getElementById('g-rows').innerHTML = WEEK_DATA.top5.map((p,i)=>`
+  <div class="g-row">
+    <div class="g-rk">${String(i+1).padStart(2,'0')}</div>
+    <div>
+      <div class="g-name">${p.name}<span class="g-tagline-tag t-${p.tier}">${TIER_LABEL[p.tier]}</span></div>
+      <div class="g-meta">${p.meta}</div>
+    </div>
+    <div class="g-bid"><div class="b">${p.bid}</div><div class="l">bid range</div></div>
+  </div>`).join('');
+document.getElementById('f-name').textContent = WEEK_DATA.feature.name;
+document.getElementById('f-why').textContent = WEEK_DATA.feature.why;
+document.getElementById('f-bid').textContent = WEEK_DATA.feature.bid;
+
+document.getElementById('dl').addEventListener('click', async ()=>{
+  const node = document.getElementById('graphic');
+  const canvas = await html2canvas(node, {scale:2, backgroundColor:'#0E1A12', useCORS:true});
+  const a = document.createElement('a');
+  a.download = `faab-ledger-week-${WEEK_DATA.week}.png`;
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+});
+</script>
+</body>
+</html>
