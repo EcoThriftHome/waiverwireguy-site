@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FAAB Ledger — Weekly Infographic Generator</title>
+<title>Waiver Wire Guy — Weekly Infographic Generator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -83,8 +83,8 @@
 <div id="graphic">
   <div class="g-top">
     <div>
-      <div class="g-brand">The FAAB<span class="tick"> Ledger</span></div>
-      <div class="g-sub">WAIVER BIDS · PRICED RIGHT</div>
+      <div class="g-brand">Waiver Wire<span class="tick"> Guy</span></div>
+      <div class="g-sub">FAAB BIDS · PRICED RIGHT</div>
     </div>
     <div class="g-week"><span class="wk" id="g-wk">1</span><span class="lbl">Week</span></div>
   </div>
@@ -96,7 +96,7 @@
 
   <div class="g-feature" id="g-feature">
     <div>
-      <div class="fl">🔥 Bid of the Week</div>
+      <div class="fl">Bid of the Week</div>
       <div class="fn" id="f-name">—</div>
       <div class="fw" id="f-why">—</div>
     </div>
@@ -104,7 +104,7 @@
   </div>
 
   <div class="g-foot">
-    <div class="url" id="g-url">thefaabledger.com</div>
+    <div class="url" id="g-url">waiverwireguy.com</div>
     <div class="note">New board every Tuesday · Market report Wednesday</div>
   </div>
 </div>
@@ -116,7 +116,7 @@
    ========================================================================== */
 const WEEK_DATA = {
   week: 1,
-  siteUrl: "thefaabledger.com",   // change to your real domain
+  siteUrl: "waiverwireguy.com",   // change to your real domain
   top5: [
     {name:"Sample Runningback", meta:"RB · DAL · 42% rostered", tier:"lw",      bid:"48–60%"},
     {name:"Sample Wideout",     meta:"WR · MIA · 55% rostered", tier:"starter", bid:"22–30%"},
@@ -153,7 +153,7 @@ document.getElementById('dl').addEventListener('click', async ()=>{
   const node = document.getElementById('graphic');
   const canvas = await html2canvas(node, {scale:2, backgroundColor:'#0E1A12', useCORS:true});
   const a = document.createElement('a');
-  a.download = `faab-ledger-week-${WEEK_DATA.week}.png`;
+  a.download = `waiverwireguy-week-${WEEK_DATA.week}.png`;
   a.href = canvas.toDataURL('image/png');
   a.click();
 });

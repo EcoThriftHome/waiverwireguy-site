@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The FAAB Ledger — Waiver Wire Bids, Priced Right</title>
+<title>Waiver Wire Guy — FAAB Bids, Priced Right</title>
 <meta name="description" content="Weekly FAAB waiver wire rankings with real bid ranges, a personalized bid calculator, and the only post-waiver market report in fantasy football.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -156,7 +156,7 @@
 
 <header>
   <div class="wrap brandbar">
-    <div class="brand">The FAAB<span class="tick"> Ledger</span></div>
+    <div class="brand">Waiver Wire<span class="tick"> Guy</span></div>
     <nav aria-label="Main">
       <a href="#rankings">Rankings</a>
       <a href="#calculator">Bid Calculator</a>
@@ -173,7 +173,7 @@
   <div class="hero">
     <span class="weekchip"><span class="dot"></span><span id="hero-week">WEEK — · WAIVERS OPEN</span></span>
     <h1>Stop guessing what a <em>waiver bid</em> is worth.</h1>
-    <p class="lede">Everyone tells you who to pick up. Nobody tells you what to pay. The FAAB Ledger prices every pickup like an auction — adjusted for your league size, your budget, your record, and the week — then reports what players actually sold for.</p>
+    <p class="lede">Every site tells you who to add. Almost nobody tells you what to pay. I price each week's pickups like the blind auction they are, adjusted for your league size, your budget, and your record. Then on Wednesday I publish what they actually sold for.</p>
     <div class="hero-cta">
       <a class="btn btn-amber" href="#calculator">Price my bid</a>
       <a class="btn btn-ghost" href="#rankings">This week's board</a>
@@ -186,8 +186,8 @@
   <section id="rankings">
     <p class="eyebrow">Updated every Tuesday</p>
     <h2 id="rank-title">Week — Waiver Board</h2>
-    <p class="sub">Bid ranges are a percentage of a $100 season budget in a 12-team league. Use the calculator below to translate any range to <em>your</em> league and situation.</p>
-    <div class="sample-banner" id="sample-banner">⚠ SAMPLE DATA for layout preview — edit the <code>WEEK_DATA</code> block at the top of this file each Tuesday, then delete this banner line from the data block.</div>
+    <p class="sub">Ranges are % of a $100 budget, 12-team baseline. Run any of these through the calculator below to get a number for your league.</p>
+    <div class="sample-banner" id="sample-banner">SAMPLE DATA for layout preview — edit the <code>WEEK_DATA</code> block at the top of this file each Tuesday, then delete this banner line from the data block.</div>
     <div class="board">
       <table>
         <thead>
@@ -200,9 +200,9 @@
 
   <!-- ================= CALCULATOR ================= -->
   <section id="calculator">
-    <p class="eyebrow">The signature tool</p>
+    <p class="eyebrow">Free while I build the dataset</p>
     <h2>FAAB Bid Calculator</h2>
-    <p class="sub">Answer six questions about your league and your situation. The slip prints a bid sized to your budget — not a one-size-fits-all percentage.</p>
+    <p class="sub">Six questions about your league and your spot in it. The slip prints a bid sized to your situation, because "bid 15%" means nothing without context.</p>
 
     <div class="calc-grid">
       <div class="panel">
@@ -270,7 +270,7 @@
 
       <div>
         <div class="slip" aria-live="polite">
-          <h3>Bid Slip · The FAAB Ledger</h3>
+          <h3>Bid Slip · Waiver Wire Guy</h3>
           <div id="slip-rows"></div>
           <div class="stamp" id="stamp">
             <div class="amt" id="stamp-amt">$—</div>
@@ -288,7 +288,7 @@
   <section id="market">
     <p class="eyebrow">Every Wednesday · after waivers clear</p>
     <h2 id="mr-title">FAAB Market Report</h2>
-    <p class="sub">What players <em>actually sold for</em> across reported leagues last night. No other site publishes clearing prices — this is the ledger the name promises.</p>
+    <p class="sub">What players <em>actually sold for</em> across reported leagues last night. No other site publishes clearing prices — no one else keeps these receipts.</p>
     <div class="board">
       <table>
         <thead>
@@ -300,27 +300,27 @@
     <p class="mr-note">Prices shown as % of a $100 budget, normalized across league sizes. Want your league counted? Post your waiver results in the weekly Reddit thread.</p>
 
     <div class="cta-band">
-      <p><strong>The Wednesday thread is the engine.</strong> Every week we post the market report and infographic to r/fantasyfootball. Follow along there, or bookmark this page — new board every Tuesday.</p>
+      <p><strong>The Wednesday thread is where the data comes from.</strong> Post your league's winning bids and they go into the next market report. New board here every Tuesday morning.</p>
       <a class="btn btn-amber" href="https://www.reddit.com/r/fantasyfootball/" target="_blank" rel="noopener">Find the weekly thread</a>
     </div>
   </section>
 
   <!-- ================= METHOD ================= -->
   <section id="method">
-    <p class="eyebrow">Why the numbers are the numbers</p>
-    <h2>The Method</h2>
+    <p class="eyebrow">How I price a bid</p>
+    <h2>House Rules</h2>
     <div class="method-grid">
       <div class="method-card">
-        <h4>Expected value, not vibes</h4>
-        <p>A bid = (chance the player matters) × (what he's worth to a roster that needs him), discounted by weeks remaining. A handcuff in Week 12 is not a handcuff in Week 2.</p>
+        <h4>Math, not vibes</h4>
+        <p>A bid is the chance a player matters, times what he's worth to the roster that needs him, discounted by weeks remaining. A handcuff in Week 12 is not a handcuff in Week 2.</p>
       </div>
       <div class="method-card">
         <h4>Your standing changes the math</h4>
-        <p>A 2-6 team should overpay for lottery tickets and league-winners — median outcomes don't save a lost season. A 7-1 team should hoard budget for insurance.</p>
+        <p>If you're 2-6, overpay for lottery tickets. Median outcomes don't save a lost season. If you're 7-1, hoard budget and pay up for insurance instead.</p>
       </div>
       <div class="method-card">
         <h4>Real clearing prices</h4>
-        <p>Our bid ranges are recalibrated weekly against reported winning bids from actual leagues — the market report feeds the model. Generic "bid 15%" advice never checks its receipts.</p>
+        <p>I recalibrate the ranges every week against reported winning bids from real leagues. The market report feeds the model. Most waiver advice never checks whether it was right.</p>
       </div>
     </div>
   </section>
@@ -330,8 +330,8 @@
 
 <footer>
   <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%">
-    <span>© 2026 The FAAB Ledger. Not affiliated with the NFL or any fantasy platform.</span>
-    <span>New board every Tuesday · Market report every Wednesday</span>
+    <span>© 2026 Waiver Wire Guy. One guy, one spreadsheet. Not affiliated with the NFL or any fantasy platform.</span>
+    <span>Board: Tuesday AM · Market report: Wednesday · I answer bid questions on Reddit</span>
   </div>
 </footer>
 
